@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rawan Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Segoe UI',sans-serif;line-height:1.6;background:#fefefe;color:#333;}
+
+    /* Header */
+    .header{
+      height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+      background:linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);
+      color:white;text-align:center;padding:0 20px;
+      animation: fadeIn 1.5s ease;
+    }
+    .header h1{font-size:3rem;}
+    .header p{font-size:1.2rem;margin-top:10px;}
+    .btn{
+      display:inline-block;margin-top:20px;padding:12px 25px;
+      background:white;color:#2575fc;font-weight:bold;border-radius:30px;text-decoration:none;
+      transition:0.3s;
+    }
+    .btn:hover{background:#f1f1f1;transform:scale(1.05);}
+
+    /* Navbar */
+    .navbar{
+      position:sticky;top:0;display:flex;justify-content:center;background:#222;z-index:1000;
+    }
+    .navbar a{
+      color:white;padding:14px 20px;text-decoration:none;text-align:center;transition:0.3s;
+    }
+    .profile-pic {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 5px solid white;
+    object-fit: cover;
+    margin-bottom: 20px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.8),
+                0 0 35px rgba(37,117,252,0.6);
+    animation: zoomIn 2s ease;
+  }
+
+  @keyframes zoomIn {
+    from {transform: scale(0.7); opacity:0;}
+    to {transform: scale(1); opacity:1;}
+  }
+
+  .header h1 {
+    font-size: 3.5rem;
+    margin-top: 10px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  }
+
+  .header p {
+    font-size: 1.2rem;
+    margin: 8px 0;
+    max-width: 700px;
+  }
+
+  .btn-container {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+  }
+  .btn-secondary:hover {
+    background: white;
+    color: #2575fc;
+  }
+
+  /* About Me Section */
+  #about {
+    background: #f9f9f9;
+    padding: 60px 20px;
+    text-align: center;
+  }
+  #about h2 {
+    color: #2575fc;
+    margin-bottom: 20px;
+    font-size: 2.2rem;
+  }
+  #about p {
+    max-width: 800px;
+    margin: auto;
+    font-size: 1.1rem;
+    color: #444;
+    line-height: 1.8;
+  }
+    .navbar a:hover{background:#2575fc;}
+
+    /* Section */
+    section{padding:60px 20px;max-width:1100px;margin:auto;}
+    section h2{text-align:center;margin-bottom:40px;font-size:2.2rem;color:#2575fc;}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+    .card{
+      background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1);
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 8px 20px rgba(0,0,0,0.2);}
+    .card img{width:100%;height:200px;object-fit:cover;}
+    .card-body{padding:20px;}
+    .card-body h3{margin-bottom:10px;}
+    .card-body p{color:#555;margin-bottom:15px;}
+    .card-links{text-align:center;}
+    .card-links a{
+      display:inline-block;padding:10px 25px;border-radius:25px;text-decoration:none;
+      font-size:0.9rem;font-weight:bold;transition:0.3s;
+      background:#2575fc;color:white;
+    }
+    .card-links a:hover{background:#1a5ed9;transform:scale(1.05);}
+
+    /* Skills */
+    .skills{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;}
+    .skill{
+      background:#2575fc;color:white;padding:10px 20px;border-radius:20px;font-size:0.9rem;
+      display:flex;align-items:center;gap:8px;transition:0.3s;
+    }
+    .skill:hover{background:#6a11cb;transform:scale(1.1);}
+
+    /* Footer */
+    .footer{text-align:center;padding:30px;background:#222;color:white;}
+    .footer a{color:#2575fc;text-decoration:none;}
+    .footer a:hover{text-decoration:underline;}
+
+    /* Animations */
+    @keyframes fadeIn {
+      from{opacity:0;transform:translateY(30px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+    .projects {
+  display: flex;
+  flex-direction: column;   /* يخليهم تحت بعض */
+  align-items: center;      /* يوسّط الكروت */
+  gap: 30px;                /* مسافة بين الكروت */
+}
+
+.card {
+  width: 80%;               /* عرض مناسب */
+  max-width: 800px;         /* أقصى عرض */
+}
+
+
+    @media(max-width:600px){
+      .header h1{font-size:2.2rem;}
+      .header p{font-size:1rem;}
+    }
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid white;
+      object-fit: cover;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease;
+    }
+    /* Skills */
+#skills {
+  margin-top: 80px; 
+}
+
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header" id="home">
+  <img src="./photos/rew.jpg" alt="Rawan Profile" class="profile-pic">
+  <h1>Hi, I'm Rawan 👋</h1>
+  <p>A Front-End Developer passionate about building interactive & responsive websites.</p>
+  <p>🎓 Student at Faculty of Computers & Information, Luxor University</p>
+  <p>📚 Currently studying React Frontend Track at Digital Egypt Pioneers Initiative (DEPI)</p>
+  <div class="btn-container">
+    <a href="#projects" class="btn">See My Work</a>
+    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+  </div>
+</div>
+
+<!-- About Me Section -->
+<section id="about">
+  <h2>About Me</h2>
+  <p>
+    I am Rawan, a Front-End Developer who loves transforming ideas into elegant, user-friendly websites.  
+    As a student at <b>Faculty of Computers & Information – Luxor University</b> and a trainee at the  
+    <b>Digital Egypt Pioneers Initiative (React Frontend Track)</b>, I am constantly learning and  
+    improving my skills to create modern, responsive, and interactive web applications.
+  </p>
+</section>
+
+<!-- Navbar -->
+<div class="navbar">
+  <a href="#home">Home</a>
+  <a href="#about">About</a> 
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</div>
+
+
+<!-- Projects -->
+<section id="projects">
+  <h2>My Projects</h2>
+  <div class="projects">
+    <div class="card">
+      <div class="card-body">
+        <h3>Dashboard App</h3>
+        <p>
+          A simple interactive dashboard prototype that displays basic stats and charts.  
+          Still a work in progress and will be expanded with more features soon.
+        </p>
+        <div class="card-links">
+          <a href="https://rawanabulmaaref.github.io/Dashboard/" target="_blank">
+            <i class="fa-solid fa-globe"></i> View Live
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h3>Travel Website</h3>
+        <p>
+          A simple prototype for a travel booking website with a clean layout and basic navigation.  
+          Still in progress and will be improved with more features.
+        </p>
+        <div class="card-links">
+          <a href="https://rawanabulmaaref.github.io/figma-website/" target="_blank">
+            <i class="fa-solid fa-globe"></i> View Live
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <span class="skill"><i class="fa-brands fa-html5"></i> HTML5</span>
+    <span class="skill"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+    <span class="skill"><i class="fa-brands fa-bootstrap"></i> Bootstrap</span>
+    <span class="skill"><i class="fa-brands fa-js"></i> JavaScript</span>
+    <span class="skill"><i class="fa-brands fa-react"></i> React</span>
+    <span class="skill"><i class="fa-brands fa-git-alt"></i> Git</span>
+    <span class="skill"><i class="fa-brands fa-github"></i> GitHub</span>
+    <span class="skill"><i class="fa-solid fa-mobile-screen"></i> Responsive Design</span>
+  </div>
+</section>
+
+<!-- Contact -->
+<div class="footer" id="contact">
+  <h2>Contact Me</h2>
+  <p>Email: <a href="mailto:rabulmaaref@gmail.com">rabulmaaref@gmail.com</a></p>
+  <p>Find me on <a href="https://www.linkedin.com/in/rawan-abulmaaref-6296a9345/" target="_blank">LinkedIn</a> & 
+     <a href="https://github.com/RawanAbulmaaref" target="_blank">GitHub</a></p>
+</div>
+
+</body>
+</html>
